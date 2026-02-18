@@ -1,0 +1,44 @@
+{
+  "tests": [
+    {
+      "name": "Unit tests & coverage pass",
+      "setup": "npm ci",
+      "run": "npm run coverage && echo ALL_TESTS_PASS",
+      "input": "",
+      "output": "ALL_TESTS_PASS",
+      "comparison": "included",
+      "timeout": 600,
+      "points": 6
+    },
+    {
+      "name": "Coverage thresholds configured",
+      "setup": "",
+      "run": "bash -lc \"grep -q 'coverageThreshold' jest.config.cjs && echo COVERAGE_THRESHOLD_PRESENT\"",
+      "input": "",
+      "output": "COVERAGE_THRESHOLD_PRESENT",
+      "comparison": "included",
+      "timeout": 60,
+      "points": 2
+    },
+    {
+      "name": "/status route works",
+      "setup": "",
+      "run": "node --input-type=module -e \"import request from 'supertest'; import app from './src/app.js'; const r = await request(app).get('/status'); if(r.status===200 && r.body?.status==='ok'){ console.log('STATUS_OK'); } else { process.exit(1) }\"",
+      "input": "",
+      "output": "STATUS_OK",
+      "comparison": "included",
+      "timeout": 120,
+      "points": 1
+    },
+    {
+      "name": "Snapshots present",
+      "setup": "",
+      "run": "bash -lc 'test -d tests/__snapshots__ && [ \"$(ls -A tests/__snapshots__ | wc -l)\" -gt 0 ] && echo SNAPSHOTS_PRESENT'",
+      "input": "",
+      "output": "SNAPSHOTS_PRESENT",
+      "comparison": "included",
+      "timeout": 60,
+      "points": 1
+    }
+  ]
+}
